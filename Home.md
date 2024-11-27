@@ -13,9 +13,9 @@ donde:
 
 A nivel de escala se representa de la siguiente forma:
 
-`def integracion(f: Int => Double, a: Int, b: Int): Double`
+`def integracion (f: Int => Double, a:Int, b:Int): Double = (b-a)*((f(a)+4*f((a+b)/(2))+f(b))/6)`
 
-donde los parámetros que recibe la función son: una función que recibe un Int y retorna un Double. `f: Int => Double` y dos valores de tipo Int  `a: Int, b: Int`
+donde los parámetros que recibe la función son: una función que recibe un valor Int y retorna un Double. `f: Int => Double` y dos valores de tipo Int  `a: Int, b: Int`
 
 un ejemplo de función definida que se puede enviar como parámetro de la función "integración"
 
@@ -33,15 +33,21 @@ Resultado:
 
 ![image](https://github.com/user-attachments/assets/3fc25e4c-3911-461e-acc9-911b8215f6b4)
 
-al ejecutar se obtiene un valor real de la resolución de la integral, pero se tiene un valor esperado aproximado, para ver el error aproximado entre ambos valores se plantea la siguiente formula:
+al ejecutar se obtiene un valor real de la resolución de la integral, pero se tiene un valor esperado aproximado 7.33 , para ver el error aproximado entre ambos valores se plantea la siguiente formula:
 
 ![image](https://github.com/user-attachments/assets/07b4f7c6-8b26-4d4b-ab30-b97c08f74187)
 
 Para ejecutarla dentro de escala se planteó el siguiente código:
 
-`val err_aprox: (Double,Double)=> Double = (e:Double, o:Double) => math.abs(e - o)`
+`val err_aprox: (Double,Double)=> Double = (e: Double, o: Double) => math.abs(e - o)`
+
+err_aprox es un valor de tipo de datos función que recibe dos valores `Double` y retorna un `Double`, en este caso tambipén utilizamos la función  `math.abs` que devuelve el valor absoluto de un valor decimal.
+
+Ejecución de err_aprox:
+
 `err_aprox(integracion(f1,3,5),7.33)`
 
 y obtenemos el siguiente resultado:
 
 ![image](https://github.com/user-attachments/assets/f7ea086b-0820-4ae7-b850-5f0a05bcb122)
+
